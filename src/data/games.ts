@@ -49,8 +49,6 @@ export const games: GameEntry[] = [
     description: 'A classic catch the egg game built with Phaser 3.',
     thumbnail: 'games/catch_the_egg/thumb.png',
     width: 800,
-    height: 600,
-    comingSoon: true,
-    comingSoonMessage: 'This game is coming soon. Check back later for updates.'
+    height: 600
   },
 ];
