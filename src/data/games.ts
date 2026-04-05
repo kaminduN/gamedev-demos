@@ -52,6 +52,14 @@ export const games: GameEntry[] = [
     height: 600
   },
   {
+    slug: 'tic_tac_toe',
+    title: 'Tic Tac Toe',
+    description: 'A basic tic tac toe game built with Phaser 3.',
+    thumbnail: 'games/tic_tac_toe/thumb.png',
+    width: 800,
+    height: 600
+  },
+  {
     slug: 'memory_match',
     title: 'Memory Match',
     description: 'A Memory card matching game',
