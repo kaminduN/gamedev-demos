@@ -51,4 +51,12 @@ export const games: GameEntry[] = [
     width: 800,
     height: 600
   },
+  {
+    slug: 'memory_match',
+    title: 'Memory Match',
+    description: 'A Memory card matching game',
+    thumbnail: 'games/memory_match/thumb.png',
+    width: 800,
+    height: 600
+  },
 ];
