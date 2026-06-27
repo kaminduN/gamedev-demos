@@ -67,4 +67,12 @@ export const games: GameEntry[] = [
     width: 800,
     height: 600
   },
+  {
+    slug: 'boxfomer',
+    title: 'boxfomer',
+    description: 'A puzzle platformer game',
+    thumbnail: 'games/boxfomer/thumb.png',
+    width: 800,
+    height: 600
+  },
 ];
