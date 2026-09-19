@@ -2,13 +2,16 @@ import { Link } from 'react-router-dom';
 import type { GameEntry } from '../data/games';
 import styles from './GameCard.module.css';
 
-export default function GameCard({ game }: { game: GameEntry }) {
-  const thumbUrl = game.thumbnail
-    ? `${import.meta.env.BASE_URL}${game.thumbnail}`
-    : undefined;
+function resolveAssetUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) {
+    return path;
+  }
+  return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+}
 
+function cardContent(game: GameEntry, thumbUrl: string | undefined) {
   return (
-    <Link to={`/play/${game.slug}`} className={styles.card}>
+    <>
       <div
         className={styles.thumb}
         style={
@@ -25,9 +28,49 @@ export default function GameCard({ game }: { game: GameEntry }) {
               Soon
             </span>
           )}
+          {!game.comingSoon && game.externalUrl && (
+            <span
+              className={styles.externalBadge}
+              aria-label={
+                game.openInNewTab
+                  ? 'Opens in a new tab'
+                  : 'External game'
+              }
+            >
+              {'External'}
+            </span>
+          )}
         </div>
         <p className={styles.desc}>{game.description}</p>
       </div>
+    </>
+  );
+}
+
+export default function GameCard({ game }: { game: GameEntry }) {
+  const thumbUrl = game.thumbnail
+    ? resolveAssetUrl(game.thumbnail)
+    : undefined;
+
+  const openExternally =
+    !game.comingSoon && !!game.externalUrl && !!game.openInNewTab;
+
+  if (openExternally) {
+    return (
+      <a
+        href={game.externalUrl}
+        className={styles.card}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {cardContent(game, thumbUrl)}
+      </a>
+    );
+  }
+
+  return (
+    <Link to={`/play/${game.slug}`} className={styles.card}>
+      {cardContent(game, thumbUrl)}
     </Link>
   );
 }

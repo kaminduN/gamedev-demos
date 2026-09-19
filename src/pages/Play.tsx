@@ -19,6 +19,9 @@ function gameIframeSrc(game: GameEntry): string {
     }
     return `${base}games/_coming-soon/index.html?${q.toString()}`;
   }
+  if (game.externalUrl) {
+    return game.externalUrl;
+  }
   return `${base}games/${game.slug}/index.html`;
 }
 
@@ -118,6 +121,32 @@ export default function Play() {
     );
   }
 
+  if (game.externalUrl && game.openInNewTab && !game.comingSoon) {
+    return (
+      <div className={styles.container}>
+        <div className={styles.externalPrompt}>
+          <h1>{game.title}</h1>
+          <p>
+            This game opens on an external site in a new browser tab.
+          </p>
+          <div className={styles.externalPromptActions}>
+            <a
+              href={game.externalUrl}
+              className={styles.externalPrimary}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open game
+            </a>
+            <Link to="/games" className={styles.backLink}>
+              &larr; Back to Games
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const src = gameIframeSrc(game);
   const w = game.width ?? 800;
   const h = game.height ?? 600;
@@ -132,14 +161,26 @@ export default function Play() {
             &larr; Back to Games
           </Link>
           <h1 className={styles.title}>{game.title}</h1>
-          <button
-            type="button"
-            className={styles.fullscreenBtn}
-            onClick={handleFullscreenClick}
-            aria-label={fullscreenLabel}
-          >
-            {fullscreenLabel}
-          </button>
+          <div className={styles.topBarActions}>
+            {game.externalUrl && !game.comingSoon && (
+              <a
+                href={game.externalUrl}
+                className={styles.externalLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in new tab
+              </a>
+            )}
+            <button
+              type="button"
+              className={styles.fullscreenBtn}
+              onClick={handleFullscreenClick}
+              aria-label={fullscreenLabel}
+            >
+              {fullscreenLabel}
+            </button>
+          </div>
         </div>
       )}
 
@@ -172,8 +213,9 @@ export default function Play() {
           src={src}
           title={game.title}
           onLoad={() => setLoading(false)}
-          allow="autoplay; fullscreen"
+          allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"
           allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
         />
       </div>
     </div>

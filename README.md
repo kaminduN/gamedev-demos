@@ -32,15 +32,24 @@ Open `http://localhost:5173/gamedev-demos/` in your browser.
      slug: 'space-shooter',
      title: 'Space Shooter',
      description: 'A classic space shooter built with Phaser 3.',
-     thumbnail: 'games/space-shooter/thumb.png', // optional
+     thumbnail: 'games/space-shooter/thumb.png', // optional; http(s) URLs also work
      width: 800,   // optional, defaults to 800
      height: 600,  // optional, defaults to 600
+     // comingSoon: true,
+     // comingSoonMessage: 'Optional custom placeholder text.',
+     // externalUrl: 'https://example.com/my-game/', // iframe on Play page
+     // openInNewTab: true, // with externalUrl: card opens the URL directly (skips Play iframe)
    }
    ```
 
 4. **Optional — placeholder before files exist:** set `comingSoon: true` on an entry so the Play page loads `public/games/_coming-soon/index.html` (styled like the shell) and passes `title` plus optional `comingSoonMessage` as query params. When `public/games/<slug>/index.html` is in place, set `comingSoon: false` or remove the flag.
 
-5. **Run `npm run dev`** and open the Games tab to verify.
+5. **Optional — external game URL:** set `externalUrl` to an `https://…` address.
+   - **Default:** Play page iframes that URL, shows an **External** badge, and offers **Open in new tab**.
+   - **`openInNewTab: true`:** the Games card opens the URL in a new tab immediately (no iframe). Badge shows **New tab**. Deep links to `/play/<slug>` show an **Open game** prompt instead.
+   - `comingSoon` still wins if set.
+
+6. **Run `npm run dev`** and open the Games tab to verify.
 
 ### Fullscreen on the Play page
 

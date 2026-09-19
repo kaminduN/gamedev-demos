@@ -62,6 +62,19 @@
   flex-shrink: 0;
 }
 
+.externalBadge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  background: var(--color-accent-dim);
+  border: 1px solid var(--color-border);
+  padding: 2px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
 .desc {
   font-size: 0.875rem;
   color: var(--color-text-secondary);
