@@ -14,11 +14,22 @@ export interface GameEntry {
   comingSoon?: boolean;
   /** Shown on the coming-soon page; falls back to a default blurb if omitted. */
   comingSoonMessage?: string;
+  /**
+   * Absolute URL (https://…) to load in the Play iframe instead of
+   * `public/games/<slug>/index.html`. Ignored when `comingSoon` is true.
+   * Prefer sites that allow embedding (no `X-Frame-Options: DENY`).
+   */
+  externalUrl?: string;
+  /**
+   * When true with `externalUrl`, the Games card opens that URL in a new tab
+   * instead of navigating to the Play page. Default (false/omitted) keeps the
+   * iframe Play experience.
+   */
+  openInNewTab?: boolean;
 }
 
 export const games: GameEntry[] = [
-  // Example entry — uncomment and adjust when you drop a build into public/games/:
-  //
+  // Example — local build:
   // {
   //   slug: 'space-shooter',
   //   title: 'Space Shooter',
@@ -27,7 +38,28 @@ export const games: GameEntry[] = [
   //   width: 800,
   //   height: 600,
   // },
-    {
+  //
+  // Example — hosted elsewhere (iframe on Play page):
+  // {
+  //   slug: 'itch-demo',
+  //   title: 'Itch Demo',
+  //   description: 'Playable build hosted on another site.',
+  //   thumbnail: 'games/itch-demo/thumb.png',
+  //   externalUrl: 'https://example.com/games/itch-demo/',
+  //   width: 800,
+  //   height: 600,
+  // },
+  //
+  // Example — open external URL directly from the Games card:
+  // {
+  //   slug: 'itch-demo-tab',
+  //   title: 'Itch Demo (new tab)',
+  //   description: 'Opens the host site in a new browser tab.',
+  //   thumbnail: 'games/itch-demo/thumb.png',
+  //   externalUrl: 'https://example.com/games/itch-demo/',
+  //   openInNewTab: true,
+  // },
+  {
     slug: 'brick_breaker',
     title: 'Brick Breaker',
     description: 'A classic brick breaker game built with Phaser 3.',
@@ -74,5 +106,19 @@ export const games: GameEntry[] = [
     thumbnail: 'games/boxfomer/thumb.png',
     width: 800,
     height: 600
+  },
+  {
+    slug: 'temper_runner',
+    title: 'Temper Runner',
+    description: 'Endless runner where your anger is the boss. Survive. Score. Don\'t lose your temper.',
+    thumbnail: 'games/temper_runner/thumb.png', 
+    externalUrl: 'https://kamindun.itch.io/temper-runner',
+    openInNewTab: true
+  },
+  {
+    slug: 'aerotow',
+    title: 'AeroTow',
+    description: 'Coming soon — stay tuned for this aerial towing demo.',
+    comingSoon: true,
   },
 ];
