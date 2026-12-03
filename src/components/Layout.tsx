@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
+import { games } from '../data/games';
 import styles from './Layout.module.css';
 
 export default function Layout() {
@@ -30,9 +31,28 @@ export default function Layout() {
           </nav>
         </div>
       </header>
-      <main className={styles.main}>
-        <Outlet />
-      </main>
+      <div className={styles.body}>
+        <aside className={styles.sidebar}>
+          <h2 className={styles.sidebarTitle}>Games</h2>
+          <ul className={styles.sidebarList}>
+            {games.map((game) => (
+              <li key={game.slug}>
+                <NavLink
+                  to={`/play/${game.slug}`}
+                  className={({ isActive }) =>
+                    `${styles.sidebarLink} ${isActive ? styles.active : ''}`
+                  }
+                >
+                  {game.title}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </aside>
+        <main className={styles.main}>
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 }

@@ -26,6 +26,16 @@ export interface GameEntry {
    * iframe Play experience.
    */
   openInNewTab?: boolean;
+  /** Longer write-up shown on the game page. Separate paragraphs with a blank line. */
+  longDescription?: string;
+  /** Short labels, e.g. ['Puzzle', 'Phaser 3', '2D']. */
+  tags?: string[];
+  /** Image paths relative to `public/` (e.g. 'games/pong/shot1.png') or absolute URLs. */
+  screenshots?: string[];
+  /** Key/value facts, e.g. { Engine: 'Phaser 3', Platform: 'Web' }. */
+  details?: Record<string, string>;
+  /** Controls help, e.g. { 'Move': 'Arrow keys', 'Jump': 'Space' }. */
+  controls?: Record<string, string>;
 }
 
 export const games: GameEntry[] = [
@@ -60,6 +70,42 @@ export const games: GameEntry[] = [
   //   openInNewTab: true,
   // },
   {
+    slug: 'late_bell',
+    title: 'Late Bell',
+    description: 'You overslept on final exam morning run to catch the bus before it pulls away. 2D side-scrolling arcade parkour runner',
+    thumbnail: 'games/late_bell/thumb.png', 
+    externalUrl: 'https://kamindun.itch.io/late-bell',
+    details: { Engine: 'Phaser 4', Platform: 'Web' },
+    tags: ['Phaser 4', '2D', 'Play Expo 2026', 'Game Jam', 'Runner', 'Side Scroller'],
+    openInNewTab: true
+  },
+  {
+    slug: 'fuseline',
+    title: 'Fuse Line',
+    description: 'Draw the fuse ignite the room, Puzzle game',
+    thumbnail: 'games/fuseline/thumb.png', 
+    externalUrl: 'https://kamindun.itch.io/fuse-line',
+    details: { Engine: 'Phaser 4', Platform: 'Web' },
+    tags: ['Puzzle', 'Phaser 4', '2D', 'LevelZero', 'Game Jam'],
+    openInNewTab: true
+  },
+  {
+    slug: 'temper_runner',
+    title: 'Temper Runner',
+    description: 'Endless runner where your anger is the boss. Survive. Score. Don\'t lose your temper.',
+    thumbnail: 'games/temper_runner/thumb.png', 
+    externalUrl: 'https://kamindun.itch.io/temper-runner',
+    openInNewTab: true
+  },
+  {
+    slug: 'boxfomer',
+    title: 'boxfomer',
+    description: 'A puzzle platformer game',
+    thumbnail: 'games/boxfomer/thumb.png',
+    width: 800,
+    height: 600
+  },
+  {
     slug: 'brick_breaker',
     title: 'Brick Breaker',
     description: 'A classic brick breaker game built with Phaser 3.',
@@ -74,6 +120,12 @@ export const games: GameEntry[] = [
     thumbnail: 'games/pong/thumb.png',
     width: 800,
     height: 600,
+    longDescription:
+      'A classic pong game built with Phaser 3.\n\nPlay against the computer and try to keep the ball in play.',
+    tags: ['Arcade', 'Phaser 3', '2D'],
+    details: { Engine: 'Phaser 3', Platform: 'Web' },
+    controls: { Move: 'Arrow keys' },
+    // screenshots: ['games/pong/shot1.png', 'games/pong/shot2.png'],
   },
   {
     slug: 'catch_the_egg',
@@ -98,22 +150,6 @@ export const games: GameEntry[] = [
     thumbnail: 'games/memory_match/thumb.png',
     width: 800,
     height: 600
-  },
-  {
-    slug: 'boxfomer',
-    title: 'boxfomer',
-    description: 'A puzzle platformer game',
-    thumbnail: 'games/boxfomer/thumb.png',
-    width: 800,
-    height: 600
-  },
-  {
-    slug: 'temper_runner',
-    title: 'Temper Runner',
-    description: 'Endless runner where your anger is the boss. Survive. Score. Don\'t lose your temper.',
-    thumbnail: 'games/temper_runner/thumb.png', 
-    externalUrl: 'https://kamindun.itch.io/temper-runner',
-    openInNewTab: true
   },
   {
     slug: 'aerotow',

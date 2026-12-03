@@ -8,6 +8,7 @@ import {
   exitDocumentFullscreen,
   isFullscreenApiSupported,
 } from '../utils/fullscreen';
+import GameDetails from '../components/GameDetails';
 import styles from './Play.module.css';
 
 function gameIframeSrc(game: GameEntry): string {
@@ -125,6 +126,13 @@ export default function Play() {
     return (
       <div className={styles.container}>
         <div className={styles.externalPrompt}>
+          {game.thumbnail && (
+            <img
+              src={`${import.meta.env.BASE_URL}${game.thumbnail.trim()}`}
+              alt={`${game.title} thumbnail`}
+              className={styles.externalThumb}
+            />
+          )}
           <h1>{game.title}</h1>
           <p>
             This game opens on an external site in a new browser tab.
@@ -143,6 +151,7 @@ export default function Play() {
             </Link>
           </div>
         </div>
+        <GameDetails game={game} />
       </div>
     );
   }
@@ -218,6 +227,8 @@ export default function Play() {
           referrerPolicy="no-referrer-when-downgrade"
         />
       </div>
+
+      {!immersive && <GameDetails game={game} />}
     </div>
   );
 }
