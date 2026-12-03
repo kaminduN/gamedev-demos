@@ -99,11 +99,12 @@ export const games: GameEntry[] = [
   },
   {
     slug: 'boxfomer',
-    title: 'boxfomer',
-    description: 'A puzzle platformer game',
+    title: 'Boxfomer',
+    description: 'Geometric puzzle platformer',
     thumbnail: 'games/boxfomer/thumb.png',
-    width: 800,
-    height: 600
+    longDescription: 'Boxformer is a tight, geometric puzzle platformer built around one idea: your body is the puzzle. ',
+    externalUrl: 'https://kamindun.itch.io/boxfomer',
+    openInNewTab: true
   },
   {
     slug: 'brick_breaker',
