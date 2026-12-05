@@ -18,8 +18,18 @@ export interface GameEntry {
    * Absolute URL (https://…) to load in the Play iframe instead of
    * `public/games/<slug>/index.html`. Ignored when `comingSoon` is true.
    * Prefer sites that allow embedding (no `X-Frame-Options: DENY`).
+   * For itch.io, leave this as the public game page and set `itchEmbedId`.
    */
   externalUrl?: string;
+  /**
+   * itch.io HTML upload id. The Play page iframes
+   * `https://itch.io/embed-upload/<id>` — the public `*.itch.io` page cannot
+   * be framed. Copy the id from Edit game → Distribute → Embed game
+   * (`src="https://itch.io/embed-upload/12345"`).
+   * `width` / `height` are the game viewport; the embed bar is added on top.
+   * `externalUrl` stays the public page for “Open in new tab”.
+   */
+  itchEmbedId?: string | number;
   /**
    * When true with `externalUrl`, the Games card opens that URL in a new tab
    * instead of navigating to the Play page. Default (false/omitted) keeps the
@@ -51,13 +61,25 @@ export const games: GameEntry[] = [
   //
   // Example — hosted elsewhere (iframe on Play page):
   // {
-  //   slug: 'itch-demo',
-  //   title: 'Itch Demo',
+  //   slug: 'hosted-demo',
+  //   title: 'Hosted Demo',
   //   description: 'Playable build hosted on another site.',
-  //   thumbnail: 'games/itch-demo/thumb.png',
-  //   externalUrl: 'https://example.com/games/itch-demo/',
+  //   thumbnail: 'games/hosted-demo/thumb.png',
+  //   externalUrl: 'https://example.com/games/hosted-demo/',
   //   width: 800,
   //   height: 600,
+  // },
+  //
+  // Example — itch.io HTML embed (public page in externalUrl, upload id for the iframe):
+  // {
+  //   slug: 'itch-demo',
+  //   title: 'Itch Demo',
+  //   description: 'Playable build embedded from itch.io.',
+  //   thumbnail: 'games/itch-demo/thumb.png',
+  //   externalUrl: 'https://username.itch.io/itch-demo',
+  //   itchEmbedId: '12345',
+  //   width: 640,
+  //   height: 360,
   // },
   //
   // Example — open external URL directly from the Games card:
@@ -75,9 +97,11 @@ export const games: GameEntry[] = [
     description: 'You overslept on final exam morning run to catch the bus before it pulls away. 2D side-scrolling arcade parkour runner',
     thumbnail: 'games/late_bell/thumb.png', 
     externalUrl: 'https://kamindun.itch.io/late-bell',
+    itchEmbedId: '20924555',
+    width: 640,
+    height: 360,
     details: { Engine: 'Phaser 4', Platform: 'Web' },
     tags: ['Phaser 4', '2D', 'Play Expo 2026', 'Game Jam', 'Runner', 'Side Scroller'],
-    openInNewTab: true
   },
   {
     slug: 'fuseline',
@@ -85,9 +109,11 @@ export const games: GameEntry[] = [
     description: 'Draw the fuse ignite the room, Puzzle game',
     thumbnail: 'games/fuseline/thumb.png', 
     externalUrl: 'https://kamindun.itch.io/fuse-line',
+    itchEmbedId: '19697501',
+    width: 640,
+    height: 360,
     details: { Engine: 'Phaser 4', Platform: 'Web' },
     tags: ['Puzzle', 'Phaser 4', '2D', 'LevelZero', 'Game Jam'],
-    openInNewTab: true
   },
   {
     slug: 'temper_runner',
@@ -95,7 +121,9 @@ export const games: GameEntry[] = [
     description: 'Endless runner where your anger is the boss. Survive. Score. Don\'t lose your temper.',
     thumbnail: 'games/temper_runner/thumb.png', 
     externalUrl: 'https://kamindun.itch.io/temper-runner',
-    openInNewTab: true
+    itchEmbedId: '18737805',
+    width: 1024,
+    height: 768,
   },
   {
     slug: 'boxfomer',
@@ -104,7 +132,9 @@ export const games: GameEntry[] = [
     thumbnail: 'games/boxfomer/thumb.png',
     longDescription: 'Boxformer is a tight, geometric puzzle platformer built around one idea: your body is the puzzle. ',
     externalUrl: 'https://kamindun.itch.io/boxfomer',
-    openInNewTab: true
+    itchEmbedId: '18511078',
+    width: 640,
+    height: 360,
   },
   {
     slug: 'brick_breaker',

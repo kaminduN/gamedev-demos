@@ -46,23 +46,24 @@
   justify-content: flex-end;
 }
 
-.externalLink {
-  padding: 8px 14px;
+.openExternal {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
   border-radius: 8px;
-  border: 1px solid var(--color-border);
-  background: transparent;
-  color: var(--color-text-secondary);
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent-dim);
+  color: var(--color-accent);
   font-size: 0.875rem;
   font-weight: 600;
+  text-align: center;
   text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
+  transition: background 0.2s;
 }
 
-.externalLink:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
-  background: var(--color-accent-dim);
+.openExternal:hover {
+  background: rgba(100, 255, 218, 0.25);
   text-decoration: none;
 }
 
@@ -133,11 +134,22 @@
   border: none;
 }
 
+.playerStack {
+  --avail-h: calc(100vh - var(--header-height) - 180px);
+  width: min(100%, calc(var(--avail-h) * var(--game-w) / var(--game-h)));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.playerStackImmersive {
+  width: 100%;
+}
+
 /* Responsive iframe: fills width, respects aspect ratio, never taller than viewport */
 .iframeWrapper {
-  --avail-h: calc(100vh - var(--header-height) - 120px);
   position: relative;
-  width: min(100%, calc(var(--avail-h) * var(--game-w) / var(--game-h)));
+  width: 100%;
   aspect-ratio: var(--game-aspect, 4 / 3);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -248,7 +260,7 @@
     gap: 8px;
   }
 
-  .iframeWrapper {
+  .playerStack {
     width: 100%;
   }
 }

@@ -11,6 +11,9 @@ import {
 import GameDetails from '../components/GameDetails';
 import styles from './Play.module.css';
 
+/** itch.io embed footer (20px) plus the 1px inset above the game frame. */
+const ITCH_EMBED_CHROME_PX = 21;
+
 function gameIframeSrc(game: GameEntry): string {
   const base = import.meta.env.BASE_URL;
   if (game.comingSoon) {
@@ -20,10 +23,22 @@ function gameIframeSrc(game: GameEntry): string {
     }
     return `${base}games/_coming-soon/index.html?${q.toString()}`;
   }
+  if (game.itchEmbedId != null && String(game.itchEmbedId) !== '') {
+    return `https://itch.io/embed-upload/${game.itchEmbedId}?color=0b0d17`;
+  }
   if (game.externalUrl) {
     return game.externalUrl;
   }
   return `${base}games/${game.slug}/index.html`;
+}
+
+function gameFrameSize(game: GameEntry): { width: number; height: number } {
+  const width = game.width ?? 800;
+  const height = game.height ?? 600;
+  if (game.itchEmbedId != null && String(game.itchEmbedId) !== '') {
+    return { width, height: height + ITCH_EMBED_CHROME_PX };
+  }
+  return { width, height };
 }
 
 export default function Play() {
@@ -157,8 +172,7 @@ export default function Play() {
   }
 
   const src = gameIframeSrc(game);
-  const w = game.width ?? 800;
-  const h = game.height ?? 600;
+  const { width: w, height: h } = gameFrameSize(game);
 
   return (
     <div
@@ -171,16 +185,6 @@ export default function Play() {
           </Link>
           <h1 className={styles.title}>{game.title}</h1>
           <div className={styles.topBarActions}>
-            {game.externalUrl && !game.comingSoon && (
-              <a
-                href={game.externalUrl}
-                className={styles.externalLink}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open in new tab
-              </a>
-            )}
             <button
               type="button"
               className={styles.fullscreenBtn}
@@ -205,7 +209,7 @@ export default function Play() {
       )}
 
       <div
-        className={`${styles.iframeWrapper} ${immersive ? styles.iframeWrapperImmersive : ''}`}
+        className={`${styles.playerStack} ${immersive ? styles.playerStackImmersive : ''}`}
         style={
           {
             '--game-aspect': `${w} / ${h}`,
@@ -214,18 +218,32 @@ export default function Play() {
           } as React.CSSProperties
         }
       >
-        {loading && <div className={styles.loader}>Loading game&hellip;</div>}
-        <iframe
-          key={src}
-          ref={iframeRef}
-          className={styles.iframe}
-          src={src}
-          title={game.title}
-          onLoad={() => setLoading(false)}
-          allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"
-          allowFullScreen
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+        <div
+          className={`${styles.iframeWrapper} ${immersive ? styles.iframeWrapperImmersive : ''}`}
+        >
+          {loading && <div className={styles.loader}>Loading game&hellip;</div>}
+          <iframe
+            key={src}
+            ref={iframeRef}
+            className={styles.iframe}
+            src={src}
+            title={game.title}
+            onLoad={() => setLoading(false)}
+            allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+        {!immersive && game.externalUrl && (
+          <a
+            href={game.externalUrl}
+            className={styles.openExternal}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in external
+          </a>
+        )}
       </div>
 
       {!immersive && <GameDetails game={game} />}

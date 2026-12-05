@@ -28,7 +28,12 @@ function cardContent(game: GameEntry, thumbUrl: string | undefined) {
               Soon
             </span>
           )}
-          {!game.comingSoon && game.externalUrl && (
+          {!game.comingSoon && game.itchEmbedId != null && (
+            <span className={styles.externalBadge} aria-label="Embedded from itch.io">
+              itch.io
+            </span>
+          )}
+          {!game.comingSoon && game.itchEmbedId == null && game.externalUrl && (
             <span
               className={styles.externalBadge}
               aria-label={
