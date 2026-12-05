@@ -39,17 +39,22 @@ Open `http://localhost:5173/gamedev-demos/` in your browser.
      // comingSoonMessage: 'Optional custom placeholder text.',
      // externalUrl: 'https://example.com/my-game/', // iframe on Play page
      // openInNewTab: true, // with externalUrl: card opens the URL directly (skips Play iframe)
+     // itchEmbedId: '12345', // itch.io HTML embed; Play iframes embed-upload/<id>
+     // externalUrl: 'https://username.itch.io/my-game', // public page for “Open in external”
+     // howToPlay: 'Move with the arrow keys.\n\nPress Space to jump.',
    }
    ```
 
 4. **Optional — placeholder before files exist:** set `comingSoon: true` on an entry so the Play page loads `public/games/_coming-soon/index.html` (styled like the shell) and passes `title` plus optional `comingSoonMessage` as query params. When `public/games/<slug>/index.html` is in place, set `comingSoon: false` or remove the flag.
 
 5. **Optional — external game URL:** set `externalUrl` to an `https://…` address.
-   - **Default:** Play page iframes that URL, shows an **External** badge, and offers **Open in new tab**.
-   - **`openInNewTab: true`:** the Games card opens the URL in a new tab immediately (no iframe). Badge shows **New tab**. Deep links to `/play/<slug>` show an **Open game** prompt instead.
+   - **Default:** Play page iframes that URL, shows an **External** badge, and offers **Open in external** under the game.
+   - **`openInNewTab: true`:** the Games card opens the URL in a new tab immediately (no iframe). Deep links to `/play/<slug>` show an **Open game** prompt instead.
    - `comingSoon` still wins if set.
 
-6. **Run `npm run dev`** and open the Games tab to verify.
+6. **Optional — itch.io embed:** the public `https://username.itch.io/game` page cannot be placed in an iframe. Set `itchEmbedId` to the upload id from **Edit game → Distribute → Embed game** (`https://itch.io/embed-upload/<id>`). The Play page loads that embed, shows an **itch.io** badge, and puts an **Open in external** button under the game that opens `externalUrl` (the public game page). Set `width` and `height` to the game viewport from itch’s embed options; the 21px itch bar is added automatically.
+
+7. **Run `npm run dev`** and open the Games tab to verify.
 
 ### Fullscreen on the Play page
 
