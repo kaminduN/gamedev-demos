@@ -99,7 +99,7 @@ export const games: GameEntry[] = [
     description: 'You overslept on final exam morning run to catch the bus before it pulls away. 2D side-scrolling arcade parkour runner',
     thumbnail: 'games/late_bell/thumb.png', 
     externalUrl: 'https://kamindun.itch.io/late-bell',
-    itchEmbedId: '20924555',
+    itchEmbedId: '21122302',
     width: 640,
     height: 360,
     howToPlay: 'How to Play\n\n' +
@@ -108,7 +108,7 @@ export const games: GameEntry[] = [
     'Start run: any move or jump key (from the title screen)\n'+
     'Restart: R (anytime, including results)\n'+
     'Mute: M\n'+
-    'Keyboard required\n',
+    'Originally designed for Keyboard. Use settings to toggle to onscreen controls\n',
     details: { Engine: 'Phaser 4', Platform: 'Web' },
     tags: ['Phaser 4', '2D', 'Play Expo 2026', 'Game Jam', 'Runner', 'Side Scroller'],
   },
