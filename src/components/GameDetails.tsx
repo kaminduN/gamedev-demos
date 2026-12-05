@@ -9,6 +9,10 @@ export default function GameDetails({ game }: { game: GameEntry }) {
   const paragraphs = (game.longDescription ?? game.description)
     .split(/\n\s*\n/)
     .filter(Boolean);
+  const howToPlay = (game.howToPlay ?? '')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
   const details = Object.entries(game.details ?? {});
   const controls = Object.entries(game.controls ?? {});
 
@@ -21,6 +25,16 @@ export default function GameDetails({ game }: { game: GameEntry }) {
             {p}
           </p>
         ))}
+        {howToPlay.length > 0 && (
+          <div className={styles.howToPlay}>
+            <h3 className={styles.subheading}>How to play</h3>
+            {howToPlay.map((p, i) => (
+              <p key={i} className={styles.paragraph}>
+                {p}
+              </p>
+            ))}
+          </div>
+        )}
         {game.tags && game.tags.length > 0 && (
           <ul className={styles.tags}>
             {game.tags.map((tag) => (

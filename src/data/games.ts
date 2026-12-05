@@ -38,6 +38,8 @@ export interface GameEntry {
   openInNewTab?: boolean;
   /** Longer write-up shown on the game page. Separate paragraphs with a blank line. */
   longDescription?: string;
+  /** How to play, shown on the game page. Separate paragraphs with a blank line. */
+  howToPlay?: string;
   /** Short labels, e.g. ['Puzzle', 'Phaser 3', '2D']. */
   tags?: string[];
   /** Image paths relative to `public/` (e.g. 'games/pong/shot1.png') or absolute URLs. */
@@ -100,6 +102,13 @@ export const games: GameEntry[] = [
     itchEmbedId: '20924555',
     width: 640,
     height: 360,
+    howToPlay: 'How to Play\n\n' +
+    'Move: A / D or Left or Right Arrow keys\n' +
+    'Jump (variable height): Space, W, or Up Key\n'+
+    'Start run: any move or jump key (from the title screen)\n'+
+    'Restart: R (anytime, including results)\n'+
+    'Mute: M\n'+
+    'Keyboard required\n',
     details: { Engine: 'Phaser 4', Platform: 'Web' },
     tags: ['Phaser 4', '2D', 'Play Expo 2026', 'Game Jam', 'Runner', 'Side Scroller'],
   },

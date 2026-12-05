@@ -29,6 +29,14 @@
   margin-bottom: 12px;
 }
 
+.howToPlay {
+  margin-top: 20px;
+}
+
+.howToPlay .paragraph:last-child {
+  margin-bottom: 0;
+}
+
 .tags {
   list-style: none;
   display: flex;
