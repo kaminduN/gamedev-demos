@@ -99,7 +99,7 @@ export const games: GameEntry[] = [
     description: 'You overslept on final exam morning run to catch the bus before it pulls away. 2D side-scrolling arcade parkour runner',
     thumbnail: 'games/late_bell/thumb.png', 
     externalUrl: 'https://kamindun.itch.io/late-bell',
-    itchEmbedId: '21122302',
+    itchEmbedId: '21136414',
     width: 640,
     height: 360,
     howToPlay: 'How to Play\n\n' +
